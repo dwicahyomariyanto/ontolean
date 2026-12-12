@@ -1,0 +1,16 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test-and-bench:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python -m ontolean.bench && python -m ontolean.report
+      - name: Definition-of-done gate
+        run: python scripts/dod_gate.py results/summary.json
+      - uses: actions/upload-artifact@v4
+        with: {name: results, path: results/}

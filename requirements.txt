@@ -1,0 +1,5 @@
+tokenizers>=0.15
+matplotlib>=3.7
+pytest>=7
+# live mode only:
+anthropic>=0.40
