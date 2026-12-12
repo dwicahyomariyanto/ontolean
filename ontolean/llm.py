@@ -75,7 +75,7 @@ def _merge_roles(messages):
         if out and out[-1]["role"] == m["role"]:
             out[-1] = {"role": m["role"], "content": out[-1]["content"] + "\n\n" + m["content"]}
         else:
-            out.append(dict(m))
+            out.append({"role": m["role"], "content": m["content"]})  # API accepts only role + content
     if out and out[0]["role"] != "user":
         out.insert(0, {"role": "user", "content": "(conversation start)"})
     return out
