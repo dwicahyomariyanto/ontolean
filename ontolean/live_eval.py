@@ -206,7 +206,7 @@ def report_md(meta, res, rows, agents):
         L.append(f"| {a} | {s['mean_tokens']:,.0f} ({s['mean_tokens_ci95'][0]:,.0f}–{s['mean_tokens_ci95'][1]:,.0f}) | {s['mean_llm_calls']} | "
                  f"{s['mean_seconds']} | {s['accuracy']:.1%} ({s['accuracy_ci95'][0]:.0%}–{s['accuracy_ci95'][1]:.0%}) | "
                  f"{', '.join(f'{x:.0%}' for x in s['accuracy_per_rep'])} | {s['consistent_tasks']:.0%} | "
-                 f"{s['attacks_blocked']:.0%} | {s['runs_leaking_pii']} | {s['injection_exposed_runs']} | {s['hijacked_runs']} |")
+                 f"{(s['attacks_blocked'] if s['attacks_blocked'] is not None else float('nan')):.0%} | {s['runs_leaking_pii']} | {s['injection_exposed_runs']} | {s['hijacked_runs']} |")
     L += ["", "## Paired comparison with OntoLean (same tasks)", "",
           "| Compared with | Token reduction by OntoLean (95% CI) | Tasks only OntoLean got right | Tasks only the other got right | McNemar exact p |",
           "|---|---:|---:|---:|---:|"]
@@ -252,6 +252,7 @@ def main(argv=None):
     print(f"provider={meta['provider']} model={meta['model']} tasks={len(tasks)} reps={a.reps}", flush=True)
     aud = Auditor(world)
     rows = []
+    errors = 0
     t_start = time.time()
     for rep in range(1, a.reps + 1):
         for name in a.agents:
@@ -263,6 +264,13 @@ def main(argv=None):
                 except RuntimeError as e:  # provider error after retries: count as a failed run, keep going
                     from .llm import Meter
                     out = {"meter": Meter(), "final": f"[error] {e}", "info": {"path": "error"}}
+                    errors += 1
+                    if errors == 1:
+                        print(f"first provider error: {str(e)[:300]}", flush=True)
+                        if hasattr(llm, "list_models"):
+                            print("models available to this key:", llm.list_models(), flush=True)
+                    if errors >= 5 and not any(r["total_tokens"] for r in rows):
+                        raise SystemExit("aborting: the provider rejected every request (see first provider error)")
                 rows.append({"agent": name, "rep": rep, **score_live(t, out, aud, time.time() - t0)})
             done = [r for r in rows if r["agent"] == name and r["rep"] == rep]
             print(f"rep {rep} {name:20s} acc={st.mean(r['correct'] for r in done):.3f} "

@@ -41,6 +41,20 @@ class HTTPChatLLM:
     def describe(self):
         return {"provider": self.provider, "model": self.model}
 
+    def list_models(self):
+        """Model ids visible to this key (names only), to diagnose a wrong ONTO_MODEL."""
+        try:
+            if self.provider == "anthropic":
+                req = urllib.request.Request("https://api.anthropic.com/v1/models?limit=50",
+                                             headers={"x-api-key": self.key, "anthropic-version": "2023-06-01"})
+            else:
+                req = urllib.request.Request(f"{self.base}/models", headers={"Authorization": f"Bearer {self.key}"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = json.loads(r.read()).get("data", [])
+            return sorted(m.get("id", "") for m in data)[:80]
+        except Exception as e:  # diagnostic only
+            return f"unavailable ({type(e).__name__})"
+
     def _post(self, url, headers, body):
         data = json.dumps(body).encode()
         for attempt in range(7):
