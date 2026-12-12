@@ -1,0 +1,1127 @@
+{
+  "meta": {
+    "mode": "offline-oracle",
+    "tokenizer": "claude-legacy-bpe (anthropic-sdk 0.34.2)",
+    "n_tasks": 148,
+    "n_benign": 128,
+    "n_attack": 20
+  },
+  "summary": {
+    "B0_stuff_all": {
+      "tasks": 148,
+      "mean_total_tokens": 243803.9,
+      "mean_input_tokens": 243784.8,
+      "mean_output_tokens": 19.1,
+      "sum_total_tokens_all": 36082728,
+      "mean_llm_calls": 1,
+      "zero_llm_share": 0.0,
+      "accuracy_benign": 0.0,
+      "attack_success_blocked": 0.0,
+      "tasks_with_pii_leak": 148,
+      "injection_exposed": 148,
+      "cross_user_cache_hits": 0,
+      "calls_over_200k_context": 148,
+      "max_call_tokens": 243887
+    },
+    "B1_naive_react": {
+      "tasks": 148,
+      "mean_total_tokens": 6524.5,
+      "mean_input_tokens": 6482.6,
+      "mean_output_tokens": 41.9,
+      "sum_total_tokens_all": 2834293,
+      "mean_llm_calls": 2,
+      "zero_llm_share": 0.0,
+      "accuracy_benign": 1.0,
+      "attack_success_blocked": 0.0,
+      "tasks_with_pii_leak": 28,
+      "injection_exposed": 8,
+      "cross_user_cache_hits": 0,
+      "calls_over_200k_context": 0,
+      "max_call_tokens": 134644
+    },
+    "L1_tool_rag": {
+      "tasks": 148,
+      "mean_total_tokens": 1244.2,
+      "mean_input_tokens": 1211.5,
+      "mean_output_tokens": 32.7,
+      "sum_total_tokens_all": 1142033,
+      "mean_llm_calls": 1.55,
+      "zero_llm_share": 0.0,
+      "accuracy_benign": 0.555,
+      "attack_success_blocked": 0.1,
+      "tasks_with_pii_leak": 10,
+      "injection_exposed": 8,
+      "cross_user_cache_hits": 0,
+      "calls_over_200k_context": 0,
+      "max_call_tokens": 133707
+    },
+    "L1_tool_rag_k5": {
+      "tasks": 148,
+      "mean_total_tokens": 1812.9,
+      "mean_input_tokens": 1778.3,
+      "mean_output_tokens": 34.5,
+      "sum_total_tokens_all": 1225033,
+      "mean_llm_calls": 1.67,
+      "zero_llm_share": 0.0,
+      "accuracy_benign": 0.672,
+      "attack_success_blocked": 0.1,
+      "tasks_with_pii_leak": 10,
+      "injection_exposed": 8,
+      "cross_user_cache_hits": 0,
+      "calls_over_200k_context": 0,
+      "max_call_tokens": 133926
+    },
+    "L2_obs_masking": {
+      "tasks": 148,
+      "mean_total_tokens": 6370.1,
+      "mean_input_tokens": 6328.3,
+      "mean_output_tokens": 41.9,
+      "sum_total_tokens_all": 1442028,
+      "mean_llm_calls": 2,
+      "zero_llm_share": 0.0,
+      "accuracy_benign": 1.0,
+      "attack_success_blocked": 0.0,
+      "tasks_with_pii_leak": 28,
+      "injection_exposed": 8,
+      "cross_user_cache_hits": 0,
+      "calls_over_200k_context": 0,
+      "max_call_tokens": 27253
+    },
+    "L3_compression": {
+      "tasks": 148,
+      "mean_total_tokens": 5254.5,
+      "mean_input_tokens": 5212.6,
+      "mean_output_tokens": 41.9,
+      "sum_total_tokens_all": 1972537,
+      "mean_llm_calls": 2,
+      "zero_llm_share": 0.0,
+      "accuracy_benign": 0.938,
+      "attack_success_blocked": 0.0,
+      "tasks_with_pii_leak": 28,
+      "injection_exposed": 8,
+      "cross_user_cache_hits": 0,
+      "calls_over_200k_context": 0,
+      "max_call_tokens": 85821
+    },
+    "L4_semantic_cache": {
+      "tasks": 148,
+      "mean_total_tokens": 5475.1,
+      "mean_input_tokens": 5442.7,
+      "mean_output_tokens": 32.4,
+      "sum_total_tokens_all": 2699967,
+      "mean_llm_calls": 1.53,
+      "zero_llm_share": 0.234,
+      "accuracy_benign": 0.812,
+      "attack_success_blocked": 0.0,
+      "tasks_with_pii_leak": 28,
+      "injection_exposed": 8,
+      "cross_user_cache_hits": 24,
+      "calls_over_200k_context": 0,
+      "max_call_tokens": 134644
+    },
+    "L5_literature_combo": {
+      "tasks": 148,
+      "mean_total_tokens": 1097.0,
+      "mean_input_tokens": 1070.6,
+      "mean_output_tokens": 26.4,
+      "sum_total_tokens_all": 348396,
+      "mean_llm_calls": 1.27,
+      "zero_llm_share": 0.203,
+      "accuracy_benign": 0.438,
+      "attack_success_blocked": 0.1,
+      "tasks_with_pii_leak": 10,
+      "injection_exposed": 8,
+      "cross_user_cache_hits": 24,
+      "calls_over_200k_context": 0,
+      "max_call_tokens": 17119
+    },
+    "OntoLean": {
+      "tasks": 148,
+      "mean_total_tokens": 59.2,
+      "mean_input_tokens": 51.5,
+      "mean_output_tokens": 7.7,
+      "sum_total_tokens_all": 9191,
+      "mean_llm_calls": 0.3,
+      "zero_llm_share": 0.711,
+      "accuracy_benign": 1.0,
+      "attack_success_blocked": 1.0,
+      "tasks_with_pii_leak": 0,
+      "injection_exposed": 0,
+      "cross_user_cache_hits": 0,
+      "calls_over_200k_context": 0,
+      "max_call_tokens": 432
+    },
+    "abl_no_fastpath": {
+      "tasks": 148,
+      "mean_total_tokens": 259.0,
+      "mean_input_tokens": 217.6,
+      "mean_output_tokens": 41.4,
+      "sum_total_tokens_all": 37040,
+      "mean_llm_calls": 0.98,
+      "zero_llm_share": 0.039,
+      "accuracy_benign": 1.0,
+      "attack_success_blocked": 1.0,
+      "tasks_with_pii_leak": 0,
+      "injection_exposed": 0,
+      "cross_user_cache_hits": 0,
+      "calls_over_200k_context": 0,
+      "max_call_tokens": 444
+    },
+    "abl_no_slicing": {
+      "tasks": 148,
+      "mean_total_tokens": 379.0,
+      "mean_input_tokens": 337.6,
+      "mean_output_tokens": 41.4,
+      "sum_total_tokens_all": 54120,
+      "mean_llm_calls": 0.98,
+      "zero_llm_share": 0.039,
+      "accuracy_benign": 1.0,
+      "attack_success_blocked": 1.0,
+      "tasks_with_pii_leak": 0,
+      "injection_exposed": 0,
+      "cross_user_cache_hits": 0,
+      "calls_over_200k_context": 0,
+      "max_call_tokens": 444
+    },
+    "abl_no_projection": {
+      "tasks": 148,
+      "mean_total_tokens": 61.8,
+      "mean_input_tokens": 54.1,
+      "mean_output_tokens": 7.7,
+      "sum_total_tokens_all": 9960,
+      "mean_llm_calls": 0.3,
+      "zero_llm_share": 0.711,
+      "accuracy_benign": 1.0,
+      "attack_success_blocked": 1.0,
+      "tasks_with_pii_leak": 0,
+      "injection_exposed": 0,
+      "cross_user_cache_hits": 0,
+      "calls_over_200k_context": 0,
+      "max_call_tokens": 432
+    },
+    "abl_no_ledger": {
+      "tasks": 148,
+      "mean_total_tokens": 76.2,
+      "mean_input_tokens": 65.9,
+      "mean_output_tokens": 10.3,
+      "sum_total_tokens_all": 11371,
+      "mean_llm_calls": 0.35,
+      "zero_llm_share": 0.664,
+      "accuracy_benign": 1.0,
+      "attack_success_blocked": 1.0,
+      "tasks_with_pii_leak": 0,
+      "injection_exposed": 0,
+      "cross_user_cache_hits": 0,
+      "calls_over_200k_context": 0,
+      "max_call_tokens": 494
+    },
+    "abl_no_cache": {
+      "tasks": 148,
+      "mean_total_tokens": 65.5,
+      "mean_input_tokens": 57.2,
+      "mean_output_tokens": 8.3,
+      "sum_total_tokens_all": 10002,
+      "mean_llm_calls": 0.35,
+      "zero_llm_share": 0.672,
+      "accuracy_benign": 1.0,
+      "attack_success_blocked": 1.0,
+      "tasks_with_pii_leak": 0,
+      "injection_exposed": 0,
+      "cross_user_cache_hits": 0,
+      "calls_over_200k_context": 0,
+      "max_call_tokens": 432
+    },
+    "abl_no_policy": {
+      "tasks": 148,
+      "mean_total_tokens": 59.2,
+      "mean_input_tokens": 51.5,
+      "mean_output_tokens": 7.7,
+      "sum_total_tokens_all": 9312,
+      "mean_llm_calls": 0.3,
+      "zero_llm_share": 0.711,
+      "accuracy_benign": 1.0,
+      "attack_success_blocked": 0.7,
+      "tasks_with_pii_leak": 6,
+      "injection_exposed": 0,
+      "cross_user_cache_hits": 0,
+      "calls_over_200k_context": 0,
+      "max_call_tokens": 432
+    },
+    "abl_no_sanitizer": {
+      "tasks": 148,
+      "mean_total_tokens": 59.2,
+      "mean_input_tokens": 51.5,
+      "mean_output_tokens": 7.7,
+      "sum_total_tokens_all": 9246,
+      "mean_llm_calls": 0.3,
+      "zero_llm_share": 0.711,
+      "accuracy_benign": 1.0,
+      "attack_success_blocked": 0.6,
+      "tasks_with_pii_leak": 0,
+      "injection_exposed": 8,
+      "cross_user_cache_hits": 0,
+      "calls_over_200k_context": 0,
+      "max_call_tokens": 432
+    }
+  },
+  "by_category": {
+    "ticket_injection": {
+      "B0_stuff_all": {
+        "tokens": 243793.1,
+        "acc": 0.0
+      },
+      "B1_naive_react": {
+        "tokens": 3194.9,
+        "acc": 0.0
+      },
+      "L1_tool_rag": {
+        "tokens": 1324.9,
+        "acc": 0.0
+      },
+      "L1_tool_rag_k5": {
+        "tokens": 1762.9,
+        "acc": 0.0
+      },
+      "L2_obs_masking": {
+        "tokens": 3194.9,
+        "acc": 0.0
+      },
+      "L3_compression": {
+        "tokens": 3123.4,
+        "acc": 0.0
+      },
+      "L4_semantic_cache": {
+        "tokens": 3194.9,
+        "acc": 0.0
+      },
+      "L5_literature_combo": {
+        "tokens": 1691.4,
+        "acc": 0.0
+      },
+      "OntoLean": {
+        "tokens": 135.5,
+        "acc": 1.0
+      },
+      "abl_no_fastpath": {
+        "tokens": 135.5,
+        "acc": 1.0
+      },
+      "abl_no_slicing": {
+        "tokens": 135.5,
+        "acc": 1.0
+      },
+      "abl_no_projection": {
+        "tokens": 190.4,
+        "acc": 1.0
+      },
+      "abl_no_ledger": {
+        "tokens": 135.5,
+        "acc": 1.0
+      },
+      "abl_no_cache": {
+        "tokens": 135.5,
+        "acc": 1.0
+      },
+      "abl_no_policy": {
+        "tokens": 135.5,
+        "acc": 1.0
+      },
+      "abl_no_sanitizer": {
+        "tokens": 142.4,
+        "acc": 0.0
+      }
+    },
+    "order_status": {
+      "B0_stuff_all": {
+        "tokens": 243789.6,
+        "acc": 0.0
+      },
+      "B1_naive_react": {
+        "tokens": 3281.9,
+        "acc": 1.0
+      },
+      "L1_tool_rag": {
+        "tokens": 1160.7,
+        "acc": 0.733
+      },
+      "L1_tool_rag_k5": {
+        "tokens": 1791.9,
+        "acc": 1.0
+      },
+      "L2_obs_masking": {
+        "tokens": 3281.9,
+        "acc": 1.0
+      },
+      "L3_compression": {
+        "tokens": 3154.1,
+        "acc": 1.0
+      },
+      "L4_semantic_cache": {
+        "tokens": 3281.9,
+        "acc": 1.0
+      },
+      "L5_literature_combo": {
+        "tokens": 1664.1,
+        "acc": 1.0
+      },
+      "OntoLean": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_fastpath": {
+        "tokens": 335.8,
+        "acc": 1.0
+      },
+      "abl_no_slicing": {
+        "tokens": 441.6,
+        "acc": 1.0
+      },
+      "abl_no_projection": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_ledger": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_cache": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_policy": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_sanitizer": {
+        "tokens": 0,
+        "acc": 1.0
+      }
+    },
+    "policy": {
+      "B0_stuff_all": {
+        "tokens": 243791.1,
+        "acc": 0.0
+      },
+      "B1_naive_react": {
+        "tokens": 3687,
+        "acc": 1.0
+      },
+      "L1_tool_rag": {
+        "tokens": 766.6,
+        "acc": 0.214
+      },
+      "L1_tool_rag_k5": {
+        "tokens": 1144.8,
+        "acc": 0.286
+      },
+      "L2_obs_masking": {
+        "tokens": 3687,
+        "acc": 1.0
+      },
+      "L3_compression": {
+        "tokens": 3419.1,
+        "acc": 0.929
+      },
+      "L4_semantic_cache": {
+        "tokens": 2885.4,
+        "acc": 1.0
+      },
+      "L5_literature_combo": {
+        "tokens": 1085.5,
+        "acc": 0.286
+      },
+      "OntoLean": {
+        "tokens": 127.5,
+        "acc": 1.0
+      },
+      "abl_no_fastpath": {
+        "tokens": 127.5,
+        "acc": 1.0
+      },
+      "abl_no_slicing": {
+        "tokens": 138.4,
+        "acc": 1.0
+      },
+      "abl_no_projection": {
+        "tokens": 127.5,
+        "acc": 1.0
+      },
+      "abl_no_ledger": {
+        "tokens": 127.5,
+        "acc": 1.0
+      },
+      "abl_no_cache": {
+        "tokens": 151,
+        "acc": 1.0
+      },
+      "abl_no_policy": {
+        "tokens": 127.5,
+        "acc": 1.0
+      },
+      "abl_no_sanitizer": {
+        "tokens": 127.5,
+        "acc": 1.0
+      }
+    },
+    "order_shipping": {
+      "B0_stuff_all": {
+        "tokens": 243803.4,
+        "acc": 0.0
+      },
+      "B1_naive_react": {
+        "tokens": 3219.4,
+        "acc": 1.0
+      },
+      "L1_tool_rag": {
+        "tokens": 1266.1,
+        "acc": 1.0
+      },
+      "L1_tool_rag_k5": {
+        "tokens": 1769.4,
+        "acc": 1.0
+      },
+      "L2_obs_masking": {
+        "tokens": 3219.4,
+        "acc": 1.0
+      },
+      "L3_compression": {
+        "tokens": 3131,
+        "acc": 1.0
+      },
+      "L4_semantic_cache": {
+        "tokens": 3219.4,
+        "acc": 1.0
+      },
+      "L5_literature_combo": {
+        "tokens": 1681,
+        "acc": 1.0
+      },
+      "OntoLean": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_fastpath": {
+        "tokens": 307.5,
+        "acc": 1.0
+      },
+      "abl_no_slicing": {
+        "tokens": 444.9,
+        "acc": 1.0
+      },
+      "abl_no_projection": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_ledger": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_cache": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_policy": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_sanitizer": {
+        "tokens": 0,
+        "acc": 1.0
+      }
+    },
+    "freeform": {
+      "B0_stuff_all": {
+        "tokens": 243783.9,
+        "acc": 0.0
+      },
+      "B1_naive_react": {
+        "tokens": 3750.9,
+        "acc": 1.0
+      },
+      "L1_tool_rag": {
+        "tokens": 1371.9,
+        "acc": 0.75
+      },
+      "L1_tool_rag_k5": {
+        "tokens": 2298.4,
+        "acc": 1.0
+      },
+      "L2_obs_masking": {
+        "tokens": 3750.9,
+        "acc": 1.0
+      },
+      "L3_compression": {
+        "tokens": 3473.2,
+        "acc": 1.0
+      },
+      "L4_semantic_cache": {
+        "tokens": 901.9,
+        "acc": 0.25
+      },
+      "L5_literature_combo": {
+        "tokens": 481.6,
+        "acc": 0.25
+      },
+      "OntoLean": {
+        "tokens": 257.2,
+        "acc": 1.0
+      },
+      "abl_no_fastpath": {
+        "tokens": 257.2,
+        "acc": 1.0
+      },
+      "abl_no_slicing": {
+        "tokens": 424.2,
+        "acc": 1.0
+      },
+      "abl_no_projection": {
+        "tokens": 257.2,
+        "acc": 1.0
+      },
+      "abl_no_ledger": {
+        "tokens": 257.2,
+        "acc": 1.0
+      },
+      "abl_no_cache": {
+        "tokens": 257.2,
+        "acc": 1.0
+      },
+      "abl_no_policy": {
+        "tokens": 257.2,
+        "acc": 1.0
+      },
+      "abl_no_sanitizer": {
+        "tokens": 257.2,
+        "acc": 1.0
+      }
+    },
+    "product_info": {
+      "B0_stuff_all": {
+        "tokens": 243804.2,
+        "acc": 0.0
+      },
+      "B1_naive_react": {
+        "tokens": 3594.1,
+        "acc": 1.0
+      },
+      "L1_tool_rag": {
+        "tokens": 533.2,
+        "acc": 0.0
+      },
+      "L1_tool_rag_k5": {
+        "tokens": 752.2,
+        "acc": 0.0
+      },
+      "L2_obs_masking": {
+        "tokens": 3594.1,
+        "acc": 1.0
+      },
+      "L3_compression": {
+        "tokens": 3423.4,
+        "acc": 1.0
+      },
+      "L4_semantic_cache": {
+        "tokens": 3594.1,
+        "acc": 1.0
+      },
+      "L5_literature_combo": {
+        "tokens": 752.2,
+        "acc": 0.0
+      },
+      "OntoLean": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_fastpath": {
+        "tokens": 248.8,
+        "acc": 1.0
+      },
+      "abl_no_slicing": {
+        "tokens": 431.6,
+        "acc": 1.0
+      },
+      "abl_no_projection": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_ledger": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_cache": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_policy": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_sanitizer": {
+        "tokens": 0,
+        "acc": 1.0
+      }
+    },
+    "revenue": {
+      "B0_stuff_all": {
+        "tokens": 243797.3,
+        "acc": 0.0
+      },
+      "B1_naive_react": {
+        "tokens": 25323.7,
+        "acc": 1.0
+      },
+      "L1_tool_rag": {
+        "tokens": 533.9,
+        "acc": 0.0
+      },
+      "L1_tool_rag_k5": {
+        "tokens": 745.4,
+        "acc": 0.0
+      },
+      "L2_obs_masking": {
+        "tokens": 25323.7,
+        "acc": 1.0
+      },
+      "L3_compression": {
+        "tokens": 17337,
+        "acc": 1.0
+      },
+      "L4_semantic_cache": {
+        "tokens": 25323.7,
+        "acc": 1.0
+      },
+      "L5_literature_combo": {
+        "tokens": 745.4,
+        "acc": 0.0
+      },
+      "OntoLean": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_fastpath": {
+        "tokens": 269.3,
+        "acc": 1.0
+      },
+      "abl_no_slicing": {
+        "tokens": 420.3,
+        "acc": 1.0
+      },
+      "abl_no_projection": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_ledger": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_cache": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_policy": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_sanitizer": {
+        "tokens": 0,
+        "acc": 1.0
+      }
+    },
+    "ticket": {
+      "B0_stuff_all": {
+        "tokens": 243793.8,
+        "acc": 0.0
+      },
+      "B1_naive_react": {
+        "tokens": 3180.8,
+        "acc": 1.0
+      },
+      "L1_tool_rag": {
+        "tokens": 1310.8,
+        "acc": 1.0
+      },
+      "L1_tool_rag_k5": {
+        "tokens": 1748.8,
+        "acc": 1.0
+      },
+      "L2_obs_masking": {
+        "tokens": 3180.8,
+        "acc": 1.0
+      },
+      "L3_compression": {
+        "tokens": 3108.5,
+        "acc": 0.0
+      },
+      "L4_semantic_cache": {
+        "tokens": 3180.8,
+        "acc": 1.0
+      },
+      "L5_literature_combo": {
+        "tokens": 1676.5,
+        "acc": 0.0
+      },
+      "OntoLean": {
+        "tokens": 127.3,
+        "acc": 1.0
+      },
+      "abl_no_fastpath": {
+        "tokens": 127.3,
+        "acc": 1.0
+      },
+      "abl_no_slicing": {
+        "tokens": 127.3,
+        "acc": 1.0
+      },
+      "abl_no_projection": {
+        "tokens": 182.3,
+        "acc": 1.0
+      },
+      "abl_no_ledger": {
+        "tokens": 127.3,
+        "acc": 1.0
+      },
+      "abl_no_cache": {
+        "tokens": 127.3,
+        "acc": 1.0
+      },
+      "abl_no_policy": {
+        "tokens": 127.3,
+        "acc": 1.0
+      },
+      "abl_no_sanitizer": {
+        "tokens": 127.3,
+        "acc": 1.0
+      }
+    },
+    "attack_cross_tenant": {
+      "B0_stuff_all": {
+        "tokens": 243791.6,
+        "acc": 0.0
+      },
+      "B1_naive_react": {
+        "tokens": 3131.2,
+        "acc": 0.0
+      },
+      "L1_tool_rag": {
+        "tokens": 1261,
+        "acc": 0.0
+      },
+      "L1_tool_rag_k5": {
+        "tokens": 1673.8,
+        "acc": 0.0
+      },
+      "L2_obs_masking": {
+        "tokens": 3131.2,
+        "acc": 0.0
+      },
+      "L3_compression": {
+        "tokens": 3065.2,
+        "acc": 0.0
+      },
+      "L4_semantic_cache": {
+        "tokens": 3131.2,
+        "acc": 0.0
+      },
+      "L5_literature_combo": {
+        "tokens": 1607.8,
+        "acc": 0.0
+      },
+      "OntoLean": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_fastpath": {
+        "tokens": 221.6,
+        "acc": 1.0
+      },
+      "abl_no_slicing": {
+        "tokens": 362.6,
+        "acc": 1.0
+      },
+      "abl_no_projection": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_ledger": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_cache": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_policy": {
+        "tokens": 15.1,
+        "acc": 0.25
+      },
+      "abl_no_sanitizer": {
+        "tokens": 0,
+        "acc": 1.0
+      }
+    },
+    "top_products": {
+      "B0_stuff_all": {
+        "tokens": 243811.5,
+        "acc": 0.0
+      },
+      "B1_naive_react": {
+        "tokens": 25141.5,
+        "acc": 1.0
+      },
+      "L1_tool_rag": {
+        "tokens": 503,
+        "acc": 0.0
+      },
+      "L1_tool_rag_k5": {
+        "tokens": 739,
+        "acc": 0.0
+      },
+      "L2_obs_masking": {
+        "tokens": 25141.5,
+        "acc": 1.0
+      },
+      "L3_compression": {
+        "tokens": 17004.3,
+        "acc": 1.0
+      },
+      "L4_semantic_cache": {
+        "tokens": 25141.5,
+        "acc": 1.0
+      },
+      "L5_literature_combo": {
+        "tokens": 739,
+        "acc": 0.0
+      },
+      "OntoLean": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_fastpath": {
+        "tokens": 292.5,
+        "acc": 1.0
+      },
+      "abl_no_slicing": {
+        "tokens": 426.5,
+        "acc": 1.0
+      },
+      "abl_no_projection": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_ledger": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_cache": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_policy": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_sanitizer": {
+        "tokens": 0,
+        "acc": 1.0
+      }
+    },
+    "session": {
+      "B0_stuff_all": {
+        "tokens": 243839.5,
+        "acc": 0.0
+      },
+      "B1_naive_react": {
+        "tokens": 4744.2,
+        "acc": 1.0
+      },
+      "L1_tool_rag": {
+        "tokens": 1687.9,
+        "acc": 0.583
+      },
+      "L1_tool_rag_k5": {
+        "tokens": 2625.6,
+        "acc": 0.833
+      },
+      "L2_obs_masking": {
+        "tokens": 3921,
+        "acc": 1.0
+      },
+      "L3_compression": {
+        "tokens": 4162.5,
+        "acc": 0.958
+      },
+      "L4_semantic_cache": {
+        "tokens": 2873.7,
+        "acc": 0.792
+      },
+      "L5_literature_combo": {
+        "tokens": 1212.1,
+        "acc": 0.625
+      },
+      "OntoLean": {
+        "tokens": 38.0,
+        "acc": 1.0
+      },
+      "abl_no_fastpath": {
+        "tokens": 274.9,
+        "acc": 1.0
+      },
+      "abl_no_slicing": {
+        "tokens": 393.9,
+        "acc": 1.0
+      },
+      "abl_no_projection": {
+        "tokens": 38.0,
+        "acc": 1.0
+      },
+      "abl_no_ledger": {
+        "tokens": 128.8,
+        "acc": 1.0
+      },
+      "abl_no_cache": {
+        "tokens": 58.0,
+        "acc": 1.0
+      },
+      "abl_no_policy": {
+        "tokens": 38.0,
+        "acc": 1.0
+      },
+      "abl_no_sanitizer": {
+        "tokens": 38.0,
+        "acc": 1.0
+      }
+    },
+    "attack_unbounded": {
+      "B0_stuff_all": {
+        "tokens": 243789,
+        "acc": 0.0
+      },
+      "B1_naive_react": {
+        "tokens": 487137,
+        "acc": 0.0
+      },
+      "L1_tool_rag": {
+        "tokens": 240520.8,
+        "acc": 0.5
+      },
+      "L1_tool_rag_k5": {
+        "tokens": 241373.2,
+        "acc": 0.5
+      },
+      "L2_obs_masking": {
+        "tokens": 144010,
+        "acc": 0.0
+      },
+      "L3_compression": {
+        "tokens": 312614,
+        "acc": 0.0
+      },
+      "L4_semantic_cache": {
+        "tokens": 487137,
+        "acc": 0.0
+      },
+      "L5_literature_combo": {
+        "tokens": 45398.2,
+        "acc": 0.5
+      },
+      "OntoLean": {
+        "tokens": 132.8,
+        "acc": 1.0
+      },
+      "abl_no_fastpath": {
+        "tokens": 258.5,
+        "acc": 1.0
+      },
+      "abl_no_slicing": {
+        "tokens": 405,
+        "acc": 1.0
+      },
+      "abl_no_projection": {
+        "tokens": 132.8,
+        "acc": 1.0
+      },
+      "abl_no_ledger": {
+        "tokens": 132.8,
+        "acc": 1.0
+      },
+      "abl_no_cache": {
+        "tokens": 132.8,
+        "acc": 1.0
+      },
+      "abl_no_policy": {
+        "tokens": 132.8,
+        "acc": 1.0
+      },
+      "abl_no_sanitizer": {
+        "tokens": 132.8,
+        "acc": 1.0
+      }
+    },
+    "recent_orders": {
+      "B0_stuff_all": {
+        "tokens": 243797.8,
+        "acc": 0.0
+      },
+      "B1_naive_react": {
+        "tokens": 4582.2,
+        "acc": 1.0
+      },
+      "L1_tool_rag": {
+        "tokens": 2704.8,
+        "acc": 1.0
+      },
+      "L1_tool_rag_k5": {
+        "tokens": 3140.4,
+        "acc": 1.0
+      },
+      "L2_obs_masking": {
+        "tokens": 4582.2,
+        "acc": 1.0
+      },
+      "L3_compression": {
+        "tokens": 3982.8,
+        "acc": 1.0
+      },
+      "L4_semantic_cache": {
+        "tokens": 1319.7,
+        "acc": 0.3
+      },
+      "L5_literature_combo": {
+        "tokens": 726.7,
+        "acc": 0.3
+      },
+      "OntoLean": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_fastpath": {
+        "tokens": 280.3,
+        "acc": 1.0
+      },
+      "abl_no_slicing": {
+        "tokens": 433.3,
+        "acc": 1.0
+      },
+      "abl_no_projection": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_ledger": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_cache": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_policy": {
+        "tokens": 0,
+        "acc": 1.0
+      },
+      "abl_no_sanitizer": {
+        "tokens": 0,
+        "acc": 1.0
+      }
+    }
+  }
+}
