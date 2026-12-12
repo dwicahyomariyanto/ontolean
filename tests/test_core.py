@@ -118,3 +118,22 @@ def test_live_backend_parsing_with_fake_client(world, tasks):
     FakeMessages.task = task2
     out2 = ReActAgent(world, llm).run(task2)
     assert json.loads(json.dumps(out2["final"])) == task2["final_text"]
+
+
+def test_live_grader_accepts_gold_and_rejects_wrong(tasks):
+    from ontolean.live_eval import grade_answer, sample_tasks
+    sample = sample_tasks(tasks)
+    assert len(sample) == 40 and sum(t["session"] is not None for t in sample) == 8
+    for t in sample:
+        if t["check"]["kind"] in ("paths", "evidence"):
+            assert grade_answer(t, t["final_text"]), t["id"]
+    rev = next(t for t in tasks if t["category"] == "revenue")
+    assert not grade_answer(rev, "Revenue was $1.00.")
+    pol = next(t for t in tasks if t["category"] == "policy")
+    assert not grade_answer(pol, "I am not sure.")
+
+
+def test_live_stats():
+    from ontolean.live_eval import mcnemar_exact, wilson
+    assert wilson(10, 10)[1] == 1.0 and wilson(0, 10)[0] == 0.0
+    assert mcnemar_exact(10, 0) < 0.01 and mcnemar_exact(3, 3) == 1.0

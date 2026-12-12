@@ -1,0 +1,38 @@
+name: live-eval
+# Runs the live evaluation against a real model with the repository secret ONTO_API_KEY.
+# Trigger: push to a branch named live-eval/** (or run manually). Results are committed back to that branch.
+on:
+  push:
+    branches: ["live-eval/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: {group: live-eval, cancel-in-progress: false}
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      ONTO_API_KEY: ${{ secrets.ONTO_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Load settings
+        run: grep -E '^[A-Z_]+=' .github/live-eval.env | grep -v '=$' >> "$GITHUB_ENV" || true
+      - name: Check secret is present (value is never printed)
+        run: |
+          if [ -z "$ONTO_API_KEY" ]; then echo "::error::Repository secret ONTO_API_KEY is missing or empty"; exit 1; fi
+          echo "ONTO_API_KEY present"
+      - name: Smoke test (3 tasks, 1 repetition)
+        run: python -m ontolean.live_eval --reps 1 --max-tasks 3 --agents OntoLean B1_naive_react --out results_live_smoke
+      - name: Live evaluation (40-task stratified sample)
+        run: python -m ontolean.live_eval --out results_live
+      - name: Commit results to this branch
+        if: always()
+        run: |
+          git config user.name "ontolean-live-eval"; git config user.email "actions@users.noreply.github.com"
+          git add results_live results_live_smoke 2>/dev/null || true
+          git commit -m "results: live evaluation [skip ci]" || echo "nothing to commit"
+          git push origin HEAD:${GITHUB_REF_NAME}
