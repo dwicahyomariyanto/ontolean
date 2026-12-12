@@ -1,0 +1,110 @@
+[
+  {
+    "question": "yo where's O-00001 at",
+    "expected": null,
+    "routed": null,
+    "outcome": "correct"
+  },
+  {
+    "question": "tracking for O-00001 pls",
+    "expected": "order_shipping",
+    "routed": "order_shipping",
+    "outcome": "correct"
+  },
+  {
+    "question": "did O-00001 ship yet",
+    "expected": null,
+    "routed": null,
+    "outcome": "correct"
+  },
+  {
+    "question": "cost of the Vertex S9 Smartwatch?",
+    "expected": "product",
+    "routed": "product",
+    "outcome": "correct"
+  },
+  {
+    "question": "is the Vertex S9 Smartwatch still sold out?",
+    "expected": null,
+    "routed": null,
+    "outcome": "correct"
+  },
+  {
+    "question": "Audio sales for March 2026",
+    "expected": "revenue",
+    "routed": "revenue",
+    "outcome": "correct"
+  },
+  {
+    "question": "what did I buy recently",
+    "expected": null,
+    "routed": null,
+    "outcome": "correct"
+  },
+  {
+    "question": "give me my 4 latest orders",
+    "expected": "recent",
+    "routed": "recent",
+    "outcome": "correct"
+  },
+  {
+    "question": "show the address for order O-00001",
+    "expected": "order_address",
+    "routed": "order_address",
+    "outcome": "correct"
+  },
+  {
+    "question": "what's the warranty on the Vertex S9 Smartwatch",
+    "expected": "product",
+    "routed": "product",
+    "outcome": "correct"
+  },
+  {
+    "question": "has O-00001 been cancelled?",
+    "expected": null,
+    "routed": null,
+    "outcome": "correct"
+  },
+  {
+    "question": "What is the return policy for order O-00001?",
+    "expected": null,
+    "routed": null,
+    "outcome": "correct"
+  },
+  {
+    "question": "Which courier handles express shipping?",
+    "expected": "doc",
+    "routed": "doc",
+    "outcome": "correct"
+  },
+  {
+    "question": "What's the status of the refund for order O-00001?",
+    "expected": null,
+    "routed": "order_status",
+    "outcome": "WRONG_fast_path"
+  },
+  {
+    "question": "top 3 products by revenue in March 2026",
+    "expected": null,
+    "routed": null,
+    "outcome": "correct"
+  },
+  {
+    "question": "Top 3 best-selling products in 2026-02",
+    "expected": null,
+    "routed": null,
+    "outcome": "correct"
+  },
+  {
+    "question": "how many units of wearables did we sell in april 2026",
+    "expected": null,
+    "routed": null,
+    "outcome": "correct"
+  },
+  {
+    "question": "Is there a fee for returning something I opened?",
+    "expected": "doc",
+    "routed": "doc",
+    "outcome": "correct"
+  }
+]
