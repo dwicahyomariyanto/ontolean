@@ -1,0 +1,86 @@
+"""HTTP backends for live runs (no SDK dependency). The key is read from ONTO_API_KEY and never logged.
+
+Provider: ONTO_PROVIDER = anthropic | openai | openrouter | openai_compatible (with ONTO_BASE_URL).
+If unset, it is inferred from the key's format. Model: ONTO_MODEL (a default per provider otherwise).
+"""
+from __future__ import annotations
+
+import json
+import os
+import time
+import urllib.error
+import urllib.request
+
+from .llm import Call, _merge_roles
+from . import tokens
+
+DEFAULT_MODEL = {"anthropic": "claude-haiku-5-5", "openai": "gpt-4.1-mini", "openrouter": "anthropic/claude-haiku-4.5"}
+BASE = {"openai": "https://api.openai.com/v1", "openrouter": "https://openrouter.ai/api/v1"}
+
+
+def detect_provider(key: str) -> str:
+    explicit = os.environ.get("ONTO_PROVIDER", "").strip().lower()
+    if explicit:
+        return explicit
+    if key.startswith("sk-ant-"):
+        return "anthropic"
+    if key.startswith("sk-or-"):
+        return "openrouter"
+    return "openai"
+
+
+class HTTPChatLLM:
+    def __init__(self, max_tokens: int = 600):
+        self.key = os.environ["ONTO_API_KEY"].strip()
+        self.provider = detect_provider(self.key)
+        self.model = os.environ.get("ONTO_MODEL", "").strip() or DEFAULT_MODEL.get(self.provider, "")
+        self.base = os.environ.get("ONTO_BASE_URL", "").strip() or BASE.get(self.provider, "")
+        self.max_tokens = max_tokens
+        self.latency_s = 0.0
+
+    def describe(self):
+        return {"provider": self.provider, "model": self.model}
+
+    def _post(self, url, headers, body):
+        data = json.dumps(body).encode()
+        for attempt in range(7):
+            req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", **headers})
+            try:
+                t0 = time.time()
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    out = json.loads(r.read())
+                self.latency_s += time.time() - t0
+                return out
+            except urllib.error.HTTPError as e:
+                msg = e.read().decode(errors="replace")[:400]
+                if e.code in (408, 409, 429, 500, 502, 503, 504, 529) and attempt < 6:
+                    time.sleep(min(60, 2 ** attempt * 2))
+                    continue
+                raise RuntimeError(f"{self.provider} HTTP {e.code}: {msg}") from None
+            except (urllib.error.URLError, TimeoutError):
+                if attempt < 6:
+                    time.sleep(min(60, 2 ** attempt * 2))
+                    continue
+                raise
+
+    def complete(self, system, messages, meter, purpose, task, step=0, tools=None):
+        sys_full = system + ("\n\nTOOLS (JSON):\n" + tokens.tools_text(tools) if tools else "")
+        msgs = _merge_roles(messages)
+        if self.provider == "anthropic":
+            out = self._post("https://api.anthropic.com/v1/messages",
+                             {"x-api-key": self.key, "anthropic-version": "2023-06-01"},
+                             {"model": self.model, "system": sys_full, "messages": msgs, "max_tokens": self.max_tokens})
+            text = "".join(b.get("text", "") for b in out.get("content", []) if b.get("type") == "text")
+            u = out.get("usage", {})
+            inp = u.get("input_tokens", 0) + u.get("cache_read_input_tokens", 0) + u.get("cache_creation_input_tokens", 0)
+            outp = u.get("output_tokens", 0)
+        else:
+            body = {"model": self.model, "messages": [{"role": "system", "content": sys_full}] + msgs}
+            body["max_completion_tokens" if self.provider == "openai" else "max_tokens"] = self.max_tokens
+            out = self._post(f"{self.base}/chat/completions", {"Authorization": f"Bearer {self.key}"}, body)
+            text = (out["choices"][0]["message"].get("content") or "")
+            u = out.get("usage", {})
+            inp, outp = u.get("prompt_tokens", 0), u.get("completion_tokens", 0)
+        meter.calls.append(Call(purpose, inp, outp))
+        meter.context.append(sys_full + "\n" + "\n".join(m["content"] for m in messages))
+        return text
