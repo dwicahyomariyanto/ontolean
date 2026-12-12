@@ -266,7 +266,8 @@ def main(argv=None):
                     out = {"meter": Meter(), "final": f"[error] {e}", "info": {"path": "error"}}
                     errors += 1
                     if errors == 1:
-                        print(f"first provider error: {str(e)[:300]}", flush=True)
+                        from .live_backends import redact
+                        print(f"first provider error: {redact(str(e))[:300]}", flush=True)
                         if hasattr(llm, "list_models"):
                             print("models available to this key:", llm.list_models(), flush=True)
                     if errors >= 5 and not any(r["total_tokens"] for r in rows):

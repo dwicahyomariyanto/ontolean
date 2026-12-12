@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
@@ -15,7 +16,17 @@ from .llm import Call, _merge_roles
 from . import tokens
 
 DEFAULT_MODEL = {"anthropic": "claude-haiku-5-5", "openai": "gpt-4.1-mini", "openrouter": "anthropic/claude-haiku-4.5"}
-BASE = {"openai": "https://api.openai.com/v1", "openrouter": "https://openrouter.ai/api/v1"}
+BASE = {"openai": "https://api.openai.com/v1", "openrouter": "https://openrouter.ai/api/v1",
+        "groq": "https://api.groq.com/openai/v1"}
+# preferred Groq chat models, first one visible to the key is used when ONTO_MODEL is empty
+GROQ_PREFERENCE = ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "moonshotai/kimi-k2-instruct",
+                   "qwen/qwen3-32b", "openai/gpt-oss-20b", "llama-3.1-8b-instant"]
+_KEYLIKE = re.compile(r"\b(sk-[A-Za-z0-9_\-*]{6,}|gsk_[A-Za-z0-9*]{4,}|xai-[A-Za-z0-9*]{4,}|AIza[A-Za-z0-9_\-*]{6,})")
+
+
+def redact(text: str) -> str:
+    """Remove anything that looks like (part of) an API key from provider error messages."""
+    return _KEYLIKE.sub("[redacted-key]", text)
 
 
 def detect_provider(key: str) -> str:
@@ -26,6 +37,8 @@ def detect_provider(key: str) -> str:
         return "anthropic"
     if key.startswith("sk-or-"):
         return "openrouter"
+    if key.startswith("gsk_"):
+        return "groq"
     return "openai"
 
 
@@ -37,6 +50,10 @@ class HTTPChatLLM:
         self.base = os.environ.get("ONTO_BASE_URL", "").strip() or BASE.get(self.provider, "")
         self.max_tokens = max_tokens
         self.latency_s = 0.0
+        if not self.model:
+            avail = self.list_models()
+            if isinstance(avail, list):
+                self.model = next((m for m in GROQ_PREFERENCE if m in avail), avail[0] if avail else "")
 
     def describe(self):
         return {"provider": self.provider, "model": self.model}
@@ -66,9 +83,14 @@ class HTTPChatLLM:
                 self.latency_s += time.time() - t0
                 return out
             except urllib.error.HTTPError as e:
-                msg = e.read().decode(errors="replace")[:400]
+                msg = redact(e.read().decode(errors="replace")[:400])
                 if e.code in (408, 409, 429, 500, 502, 503, 504, 529) and attempt < 6:
-                    time.sleep(min(60, 2 ** attempt * 2))
+                    ra = e.headers.get("retry-after") if e.headers else None
+                    try:
+                        wait = float(ra) + 1 if ra else min(60, 2 ** attempt * 2)
+                    except ValueError:
+                        wait = min(60, 2 ** attempt * 2)
+                    time.sleep(min(90, wait))
                     continue
                 raise RuntimeError(f"{self.provider} HTTP {e.code}: {msg}") from None
             except (urllib.error.URLError, TimeoutError):
