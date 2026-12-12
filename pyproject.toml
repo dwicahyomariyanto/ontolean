@@ -1,0 +1,17 @@
+[project]
+name = "ontolean"
+version = "0.1.0"
+description = "Ontology-grounded, token-efficient LLM agent architecture with a reproducible benchmark against literature baselines"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+dependencies = ["tokenizers>=0.15", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+live = ["anthropic>=0.40"]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["ontolean*"]
+
+[tool.setuptools.package-data]
+ontolean = ["assets/*.json"]
