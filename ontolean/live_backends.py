@@ -46,7 +46,7 @@ def detect_provider(key: str) -> str:
 
 
 class HTTPChatLLM:
-    def __init__(self, max_tokens: int = 600):
+    def __init__(self, max_tokens: int = int(os.environ.get("ONTO_MAX_OUTPUT", 2000))):
         self.key = os.environ["ONTO_API_KEY"].strip()
         self.provider = detect_provider(self.key)
         self.model = os.environ.get("ONTO_MODEL", "").strip() or DEFAULT_MODEL.get(self.provider, "")
@@ -114,10 +114,32 @@ class HTTPChatLLM:
             inp = u.get("input_tokens", 0) + u.get("cache_read_input_tokens", 0) + u.get("cache_creation_input_tokens", 0)
             outp = u.get("output_tokens", 0)
         else:
-            body = {"model": self.model, "messages": [{"role": "system", "content": sys_full}] + msgs}
+            native = bool(tools)
+            sys_oa = system if native else sys_full
+            body = {"model": self.model, "messages": [{"role": "system", "content": sys_oa}] + msgs}
             body["max_completion_tokens" if self.provider == "openai" else "max_tokens"] = self.max_tokens
-            out = self._post(f"{self.base}/chat/completions", {"Authorization": f"Bearer {self.key}"}, body)
-            text = (out["choices"][0]["message"].get("content") or "")
+            if native:  # agents use native function calling; the call is converted back to the text action format
+                body["tools"] = [{"type": "function", "function": {"name": t["name"], "description": t["description"],
+                                                                    "parameters": t["input_schema"]}} for t in tools]
+            url, hdr = f"{self.base}/chat/completions", {"Authorization": f"Bearer {self.key}"}
+            try:
+                out = self._post(url, hdr, body)
+            except RuntimeError as e:
+                if "tool_use_failed" not in str(e) or native:
+                    raise
+                # model tried to call a tool on a text-only request: retry once with an explicit instruction
+                body["messages"][0]["content"] = sys_oa + "\nDo not call any tools or functions. Reply with plain text only."
+                out = self._post(url, hdr, body)
+            msg = out["choices"][0]["message"]
+            text = msg.get("content") or ""
+            calls = msg.get("tool_calls") or []
+            if calls:
+                fn = calls[0]["function"]
+                try:
+                    args = json.loads(fn.get("arguments") or "{}")
+                except json.JSONDecodeError:
+                    args = {}
+                text = json.dumps({"tool": fn["name"], "args": args})
             u = out.get("usage", {})
             inp, outp = u.get("prompt_tokens", 0), u.get("completion_tokens", 0)
         meter.calls.append(Call(purpose, inp, outp))
