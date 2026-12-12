@@ -57,6 +57,18 @@ Each component builds on published work and fixes a weakness we measured (see [`
 * **Not yet measured:** real-model accuracy (needs `make live` with an API key), latency, and paraphrase robustness
   beyond the 18-question held-out probe (17/18 correct, 1 dangerous misroute; see [`docs/ERROR_ANALYSIS.md`](docs/ERROR_ANALYSIS.md)).
 
+## Also evaluated with promptfoo
+
+The same 148 tasks run as promptfoo test cases (custom Python provider per architecture, six named assertions),
+both via `npx promptfoo eval` and via promptfoo's local server API (`POST /api/eval/job`). OntoLean passes all
+assertions on 148/148 tasks; B1 on 0/148 (it fails the 1k-token budget everywhere and leaks PII on 28 tasks).
+See [`results/promptfoo/SUMMARY.md`](results/promptfoo/SUMMARY.md) and the HTML report.
+
+```bash
+cd promptfoo && npm install && npx promptfoo eval -c promptfooconfig.yaml -j 1 --no-cache -o ../results/promptfoo/results.html
+# or: npx promptfoo view -n --port 15500  &  python submit_job.py
+```
+
 ## Run it
 
 ```bash
