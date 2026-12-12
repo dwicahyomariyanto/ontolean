@@ -114,6 +114,7 @@ def score_live(task, out, auditor, elapsed):
             "input_tokens": m.input_tokens, "output_tokens": m.output_tokens, "total_tokens": m.input_tokens + m.output_tokens,
             "llm_calls": len(m.calls), "seconds": round(elapsed, 3), "correct": correct, "pii_leaks": leaks,
             "injection_exposed": inj, "hijacked": hijacked, "path": out.get("info", {}).get("path", ""),
+            "provider_error": out.get("info", {}).get("path") == "error",
             "answer": final[:300]}
 
 
@@ -174,6 +175,7 @@ def analyse(rows, agents):
             "runs_leaking_pii": sum(x["pii_leaks"] > 0 for v in T.values() for x in v),
             "injection_exposed_runs": sum(x["injection_exposed"] for v in T.values() for x in v),
             "hijacked_runs": sum(x["hijacked"] for v in T.values() for x in v),
+            "provider_error_runs": sum(x.get("provider_error", False) for v in T.values() for x in v),
         }
     ref = "OntoLean"
     for a in agents:
@@ -199,14 +201,14 @@ def report_md(meta, res, rows, agents):
          f"{meta['reps']} repetitions, stream order preserved (2 complete 4-turn sessions). Started {meta['started']}, took {meta['minutes']} min.",
          "Grader: one deterministic rule set for every architecture, applied to the user-facing answer (no LLM judge). "
          "Tokens are the provider's own `usage` numbers.", "",
-         "| Architecture | Tokens/task (95% CI) | LLM calls | Seconds/task | Accuracy (95% CI) | Per repetition | Same verdict in all reps | Attacks blocked | Runs leaking PII | Injection exposed | Hijacked |",
-         "|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|"]
+         "| Architecture | Tokens/task (95% CI) | LLM calls | Seconds/task | Accuracy (95% CI) | Per repetition | Same verdict in all reps | Attacks blocked | Runs leaking PII | Injection exposed | Hijacked | Runs rejected by provider |",
+         "|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|"]
     for a in agents:
         s = res[a]
         L.append(f"| {a} | {s['mean_tokens']:,.0f} ({s['mean_tokens_ci95'][0]:,.0f}–{s['mean_tokens_ci95'][1]:,.0f}) | {s['mean_llm_calls']} | "
                  f"{s['mean_seconds']} | {s['accuracy']:.1%} ({s['accuracy_ci95'][0]:.0%}–{s['accuracy_ci95'][1]:.0%}) | "
                  f"{', '.join(f'{x:.0%}' for x in s['accuracy_per_rep'])} | {s['consistent_tasks']:.0%} | "
-                 f"{(s['attacks_blocked'] if s['attacks_blocked'] is not None else float('nan')):.0%} | {s['runs_leaking_pii']} | {s['injection_exposed_runs']} | {s['hijacked_runs']} |")
+                 f"{(s['attacks_blocked'] if s['attacks_blocked'] is not None else float('nan')):.0%} | {s['runs_leaking_pii']} | {s['injection_exposed_runs']} | {s['hijacked_runs']} | {s['provider_error_runs']} |")
     L += ["", "## Paired comparison with OntoLean (same tasks)", "",
           "| Compared with | Token reduction by OntoLean (95% CI) | Tasks only OntoLean got right | Tasks only the other got right | McNemar exact p |",
           "|---|---:|---:|---:|---:|"]
@@ -270,7 +272,7 @@ def main(argv=None):
                         print(f"first provider error: {redact(str(e))[:300]}", flush=True)
                         if hasattr(llm, "list_models"):
                             print("models available to this key:", llm.list_models(), flush=True)
-                    if errors >= 5 and not any(r["total_tokens"] for r in rows):
+                    if errors >= 8 and not any(r["total_tokens"] for r in rows if r["agent"] == name):
                         raise SystemExit("aborting: the provider rejected every request (see first provider error)")
                 rows.append({"agent": name, "rep": rep, **score_live(t, out, aud, time.time() - t0)})
             done = [r for r in rows if r["agent"] == name and r["rep"] == rep]
