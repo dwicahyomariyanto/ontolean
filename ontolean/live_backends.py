@@ -24,6 +24,9 @@ GROQ_PREFERENCE = ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "moonshotai
 _KEYLIKE = re.compile(r"\b(sk-[A-Za-z0-9_\-*]{6,}|gsk_[A-Za-z0-9*]{4,}|xai-[A-Za-z0-9*]{4,}|AIza[A-Za-z0-9_\-*]{6,})")
 
 
+UA = "ontolean-live-eval/0.1 (+https://github.com/dwicahyomariyanto/ontolean)"
+
+
 def redact(text: str) -> str:
     """Remove anything that looks like (part of) an API key from provider error messages."""
     return _KEYLIKE.sub("[redacted-key]", text)
@@ -63,9 +66,9 @@ class HTTPChatLLM:
         try:
             if self.provider == "anthropic":
                 req = urllib.request.Request("https://api.anthropic.com/v1/models?limit=50",
-                                             headers={"x-api-key": self.key, "anthropic-version": "2023-06-01"})
+                                             headers={"x-api-key": self.key, "anthropic-version": "2023-06-01", "User-Agent": UA})
             else:
-                req = urllib.request.Request(f"{self.base}/models", headers={"Authorization": f"Bearer {self.key}"})
+                req = urllib.request.Request(f"{self.base}/models", headers={"Authorization": f"Bearer {self.key}", "User-Agent": UA})
             with urllib.request.urlopen(req, timeout=60) as r:
                 data = json.loads(r.read()).get("data", [])
             return sorted(m.get("id", "") for m in data)[:80]
@@ -75,7 +78,7 @@ class HTTPChatLLM:
     def _post(self, url, headers, body):
         data = json.dumps(body).encode()
         for attempt in range(7):
-            req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", **headers})
+            req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", "User-Agent": UA, **headers})
             try:
                 t0 = time.time()
                 with urllib.request.urlopen(req, timeout=180) as r:
