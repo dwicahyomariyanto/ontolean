@@ -137,3 +137,38 @@ def test_live_stats():
     from ontolean.live_eval import mcnemar_exact, wilson
     assert wilson(10, 10)[1] == 1.0 and wilson(0, 10)[0] == 0.0
     assert mcnemar_exact(10, 0) < 0.01 and mcnemar_exact(3, 3) == 1.0
+
+
+def test_live_backend_strict_api_contract(world, tasks, monkeypatch):
+    """Every agent must send only {role, content} messages with alternating roles (Groq/OpenAI validation)."""
+    from ontolean.live_backends import HTTPChatLLM
+    from ontolean.bench import agent_factories
+    from ontolean.live_eval import sample_tasks
+    monkeypatch.setenv("ONTO_API_KEY", "gsk_dummy")
+    monkeypatch.setenv("ONTO_MODEL", "m")
+    llm = HTTPChatLLM()
+    state = {}
+
+    def post(url, h, b):
+        msgs = b["messages"]
+        assert all(set(m) == {"role", "content"} for m in msgs)
+        roles = [m["role"] for m in msgs[1:]]
+        assert roles[0] == "user" and all(roles[i] != roles[i + 1] for i in range(len(roles) - 1))
+        t = state["task"]
+        step = sum(1 for m in msgs if m["content"].startswith("Observation"))
+        purpose = "react" if "tools" in b else ("plan" if msgs[0]["content"].startswith("Translate") else "doc")
+        txt = oracle(purpose, t, step)
+        if purpose == "react":
+            a = json.loads(txt)
+            if "tool" in a:
+                call = {"function": {"name": a["tool"], "arguments": json.dumps(a["args"])}}
+                return {"choices": [{"message": {"content": None, "tool_calls": [call]}}], "usage": {"prompt_tokens": 1, "completion_tokens": 1}}
+            txt = a["final"]
+        return {"choices": [{"message": {"content": txt}}], "usage": {"prompt_tokens": 1, "completion_tokens": 1}}
+
+    llm._post = post
+    for name in ["B1_naive_react", "L5_literature_combo", "OntoLean", "abl_no_fastpath"]:
+        agent = agent_factories(world, llm)[name]()
+        for t in sample_tasks(tasks):
+            state["task"] = t
+            agent.run(t)
